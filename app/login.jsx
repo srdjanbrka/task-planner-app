@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Alert, Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { auth } from "../firebase/config";
 
-
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -13,7 +12,7 @@ export default function Login() {
   const handleLogin = async () => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.replace("/(tabs)/");
+      router.replace("/(tabs)");
     } catch (error) {
       Alert.alert("Error", error.message);
     }
@@ -23,14 +22,28 @@ export default function Login() {
     <View style={styles.container}>
       <Text style={styles.header}>Login</Text>
 
-      <TextInput style={styles.input} placeholder="Email" value={email} onChangeText={setEmail} keyboardType="email-address" />
+      <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+      />
 
-      <TextInput style={styles.input} placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry />
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
 
       <Button title="Log In" onPress={handleLogin} />
 
       <TouchableOpacity onPress={() => router.push("/register")}>
-        <Text style={{ marginTop: 15, color: "#007bff" }}>Nemate nalog? Registrujte se ovde.</Text>
+        <Text style={{ marginTop: 15, color: "#007bff" }}>
+          Nemate nalog? Registrujte se ovde.
+        </Text>
       </TouchableOpacity>
     </View>
   );

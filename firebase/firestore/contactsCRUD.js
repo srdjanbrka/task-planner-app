@@ -1,11 +1,23 @@
-import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getFirestore, onSnapshot, updateDoc } from "firebase/firestore";
 import { auth } from "../config";
 
 const db = getFirestore();
 
+const getUid = () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    console.log("Korisnik nije ulogovan.");
+    return null;
+  }
+
+  return user.uid;
+};
+
 // CREATE
 export const createContact = async (contactData) => {
-  const uid = auth.currentUser.uid;
+  const uid = getUid();
+  if (!uid) return;
 
   try {
     const ref = collection(db, "users", uid, "contacts");
@@ -15,13 +27,13 @@ export const createContact = async (contactData) => {
   }
 };
 
-// READ ALL (REAL-TIME)
+// READ ALL
 export const getAllContacts = (callback) => {
-  const uid = auth.currentUser.uid;
+  const uid = getUid();
+  if (!uid) return null;
 
   const ref = collection(db, "users", uid, "contacts");
 
-  // Firestore listener (returns unsubscribe)
   const unsubscribe = onSnapshot(ref, (snapshot) => {
     const data = snapshot.docs.map((doc) => ({
       id: doc.id,
@@ -36,7 +48,8 @@ export const getAllContacts = (callback) => {
 
 // UPDATE
 export const updateContact = async (id, newData) => {
-  const uid = auth.currentUser.uid;
+  const uid = getUid();
+  if (!uid) return;
 
   try {
     const ref = doc(db, "users", uid, "contacts", id);
@@ -48,7 +61,8 @@ export const updateContact = async (id, newData) => {
 
 // DELETE
 export const deleteContact = async (id) => {
-  const uid = auth.currentUser.uid;
+  const uid = getUid();
+  if (!uid) return;
 
   try {
     const ref = doc(db, "users", uid, "contacts", id);

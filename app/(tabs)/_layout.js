@@ -8,32 +8,40 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: ({ color, size }) => <Icon name="home" size={size} color={color} />,
+          title: "Početna",
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="home" size={size} color={color} />
+          ),
         }}
       />
 
       <Tabs.Screen
         name="create"
         options={{
-          title: "Create",
-          tabBarIcon: ({ color, size }) => <Icon name="add-circle" size={size} color={color} />,
+          title: "Dodaj",
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="add-circle" size={size} color={color} />
+          ),
         }}
       />
 
       <Tabs.Screen
         name="counter"
         options={{
-          title: "Counter",
-          tabBarIcon: ({ color, size }) => <Icon name="analytics" size={size} color={color} />,
+          title: "Kategorije",
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="list" size={size} color={color} />
+          ),
         }}
       />
 
       <Tabs.Screen
         name="total"
         options={{
-          title: "Total",
-          tabBarIcon: ({ color, size }) => <Icon name="stats-chart" size={size} color={color} />,
+          title: "Statistika",
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="stats-chart" size={size} color={color} />
+          ),
         }}
       />
     </Tabs>

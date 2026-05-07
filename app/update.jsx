@@ -1,38 +1,70 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Button, StyleSheet, Text, TextInput, View } from "react-native";
 import { updateContact } from "../firebase/firestore/contactsCRUD";
 
 export default function Update() {
   const router = useRouter();
-  const { id, firstName, lastName, address, phone } = useLocalSearchParams();
+  const { id, title, description, category, status } = useLocalSearchParams();
 
-  const [newFirst, setNewFirst] = useState(firstName);
-  const [newLast, setNewLast] = useState(lastName);
-  const [newAddress, setNewAddress] = useState(address);
-  const [newPhone, setNewPhone] = useState(phone);
+  const [newTitle, setNewTitle] = useState(title || "");
+  const [newDescription, setNewDescription] = useState(description || "");
+  const [newCategory, setNewCategory] = useState(category || "");
+  const [newStatus, setNewStatus] = useState(status || "U toku");
 
   const handleUpdate = async () => {
-    await updateContact(id, {
-      firstName: newFirst,
-      lastName: newLast,
-      address: newAddress,
-      phone: newPhone,
-    });
+    if (!newTitle || !newDescription || !newCategory || !newStatus) {
+      Alert.alert("Greška", "Popuni sva polja.");
+      return;
+    }
 
-    router.back();
+    try {
+      await updateContact(id, {
+        title: newTitle,
+        description: newDescription,
+        category: newCategory,
+        status: newStatus,
+      });
+
+      router.back();
+    } catch (error) {
+      Alert.alert("Greška", error.message);
+    }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>Update Contact</Text>
+      <Text style={styles.header}>Izmeni zadatak</Text>
 
-      <TextInput style={styles.input} value={newFirst} onChangeText={setNewFirst} />
-      <TextInput style={styles.input} value={newLast} onChangeText={setNewLast} />
-      <TextInput style={styles.input} value={newAddress} onChangeText={setNewAddress} />
-      <TextInput style={styles.input} value={newPhone} onChangeText={setNewPhone} />
+      <TextInput
+        style={styles.input}
+        value={newTitle}
+        onChangeText={setNewTitle}
+        placeholder="Naziv zadatka"
+      />
 
-      <Button title="Sačuvaj" onPress={handleUpdate} />
+      <TextInput
+        style={styles.input}
+        value={newDescription}
+        onChangeText={setNewDescription}
+        placeholder="Opis zadatka"
+      />
+
+      <TextInput
+        style={styles.input}
+        value={newCategory}
+        onChangeText={setNewCategory}
+        placeholder="Kategorija"
+      />
+
+      <TextInput
+        style={styles.input}
+        value={newStatus}
+        onChangeText={setNewStatus}
+        placeholder="Status"
+      />
+
+      <Button title="Sačuvaj izmene" onPress={handleUpdate} />
     </View>
   );
 }
